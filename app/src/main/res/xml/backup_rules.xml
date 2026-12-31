@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur die Room-Datenbank wird gesichert (Scan-Bilder sind nicht eingeschlossen). -->
+<full-backup-content>
+    <include domain="database" path="pocketscan.db" />
+</full-backup-content>

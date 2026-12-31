@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon Vordergrund: Kassenzettel mit Scan-Strahl und grünem Haken.
+     Alles liegt innerhalb der 72dp-Safe-Zone der 108dp-Fläche. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Schatten -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M40.5,27.5 H70.5 a3,3 0 0 1 3,3 V79.5 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 V30.5 a3,3 0 0 1 3,-3 z" />
+
+    <!-- Kassenzettel mit gezackter Unterkante -->
+    <path android:pathData="M39,25 H69 a3,3 0 0 1 3,3 V77 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 l-4.5,5 l-4.5,-5 V28 a3,3 0 0 1 3,-3 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="25"
+                android:endX="0"
+                android:endY="82">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FFE3E8FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Textzeilen -->
+    <path android:fillColor="#FF5B4BFF" android:pathData="M43.7,32 h10.6 a1.7,1.7 0 0 1 0,3.5 h-10.6 a1.7,1.7 0 0 1 0,-3.5 z" />
+    <path android:fillColor="#FFB4BCF5" android:pathData="M43.2,40 h21.6 a1.2,1.2 0 0 1 0,2.4 h-21.6 a1.2,1.2 0 0 1 0,-2.4 z" />
+    <path android:fillColor="#FFB4BCF5" android:pathData="M43.2,46 h21.6 a1.2,1.2 0 0 1 0,2.4 h-21.6 a1.2,1.2 0 0 1 0,-2.4 z" />
+    <path android:fillColor="#FFB4BCF5" android:pathData="M43.2,57 h14.6 a1.2,1.2 0 0 1 0,2.4 h-14.6 a1.2,1.2 0 0 1 0,-2.4 z" />
+    <path android:fillColor="#FF5B4BFF" android:pathData="M43.5,64 h6 a1.5,1.5 0 0 1 0,3 h-6 a1.5,1.5 0 0 1 0,-3 z" />
+    <path android:fillColor="#FF5B4BFF" android:pathData="M54.5,64 h2 a1.5,1.5 0 0 1 0,3 h-2 a1.5,1.5 0 0 1 0,-3 z" />
+
+    <!-- Scan-Strahl mit Glühen -->
+    <path android:fillColor="#38FF4D8D" android:pathData="M31,46 h46 a5,5 0 0 1 0,10 h-46 a5,5 0 0 1 0,-10 z" />
+    <path android:fillColor="#FFFF4D8D" android:pathData="M27.1,49.9 h53.8 a1.1,1.1 0 0 1 0,2.2 h-53.8 a1.1,1.1 0 0 1 0,-2.2 z" />
+
+    <!-- Haken-Badge -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M59,74 a11,11 0 1 0 22,0 a11,11 0 1 0 -22,0 z" />
+    <path android:pathData="M61.4,74 a8.6,8.6 0 1 0 17.2,0 a8.6,8.6 0 1 0 -17.2,0 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="62"
+                android:startY="64"
+                android:endX="78"
+                android:endY="84">
+                <item android:offset="0" android:color="#FF4ADE80" />
+                <item android:offset="1" android:color="#FF059669" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M65.8,74.3 l3,3 l5.5,-6.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
