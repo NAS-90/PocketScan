@@ -431,7 +431,7 @@ class MainActivity : ComponentActivity() {
                     val linked = if (found.isEmpty()) 0
                     else PdfLibrary.import(context, app.repository, app.areaStore, found).relinked
                     val viaFolder = autoRelink(context, app, announce = false)
-                    relinkOffer.value = if (StoredPdfs.linkedTree(context) != null) 0 else app.repository.receipts.first().count { it.imagePath == null }
+                    relinkOffer.value = if (StoredPdfs.linkedTree(context) != null) 0 else app.repository.receipts.first().count { !StoredPdfs.hasScan(it) }
                     lang.pick(
                         "${r.added} Einträge importiert, ${r.duplicates} bereits vorhanden, ${r.unreadable} nicht lesbar" +
                             if (linked + viaFolder > 0) ", ${linked + viaFolder} mit PDF verknüpft." else ".",
@@ -472,7 +472,7 @@ class MainActivity : ComponentActivity() {
      */
     private suspend fun autoRelink(context: android.content.Context, app: PocketScanApp, announce: Boolean = true): Int {
         val tree = StoredPdfs.linkedTree(context) ?: return 0
-        if (app.repository.receipts.first().none { it.imagePath == null }) return 0
+        if (app.repository.receipts.first().all { StoredPdfs.hasScan(it) }) return 0
         val lang = AppLanguage.fromCode(BewirtungsSettings.getLanguageCode(context)) ?: AppLanguage.systemDefault()
         val linked = runCatching {
             val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { StoredPdfs.listTree(context, tree) }

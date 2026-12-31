@@ -13,7 +13,7 @@ No cloud, no account, no `INTERNET` permission.
 ![Offline](https://img.shields.io/badge/network-none-C0553B)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-8A5CD0)
 
-**[Download](#download) · [Features](#features) · [How it works](#how-it-works) · [Data & backup](#your-data-and-backups) · [Build](#build-it-yourself) · [FAQ](#faq) · [Changelog](CHANGELOG.md)**
+**[Download](#download) · [Features](#features) · [How it works](#how-it-works) · [Data & backup](#your-data-and-backups) · [Build](#build-it-yourself) · [FAQ](#faq) · [Update log](#update-log)**
 
 🇬🇧 English · [🇩🇪 Deutsch](README.de.md)
 
@@ -161,6 +161,17 @@ PocketScan helps you collect and name documents. It is not tax advice — check 
 
 **Can I use it outside Germany?**
 Yes. Receipts in 16 languages and ten currencies are recognised; the interface is German/English.
+
+## Update log
+
+Latest changes — the full history is in [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Date | Highlights |
+|---|---|---|
+| **v06** | 2026-12-31 | Possible duplicates (same merchant, same day, amount differs by tip) are flagged and can be merged; PDF icon is greyed out unless a scan really exists |
+| **v05** | 2026-12-31 | One dashboard with three views, PDF icon in the receipt list, Settings split into sections, English/German README |
+| **v04** | 2026-12-31 | Automatic PDF ↔ entry matching via a remembered receipts folder, "Check for updates" link |
+| **v03** | 2026-12-31 | Full backup ZIP, duplicate check on import, OCR in 16 languages, navigation drawer |
 
 ## Documentation
 

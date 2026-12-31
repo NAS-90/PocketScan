@@ -29,6 +29,36 @@ class ReceiptDetailViewModel(
                 initialValue = null,
             )
 
+    /** Alle Belege, um mögliche Duplikate zu erkennen. */
+    val all: StateFlow<List<ReceiptEntity>> =
+        repo.receipts.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    /**
+     * Führt [other] in diesen Beleg zusammen: [other] wird gelöscht. Hat dieser Beleg kein Scan-Bild,
+     * [other] aber eins, wandert das Bild zu diesem Beleg.
+     */
+    fun mergeAway(other: ReceiptEntity, onDone: () -> Unit) {
+        viewModelScope.launch {
+            val mine = repo.get(receiptId)
+            val theirs = repo.get(other.id)
+            if (mine != null && theirs != null) {
+                val transfer = !dev.xj16.pocketscan.util.StoredPdfs.hasScan(mine) &&
+                    dev.xj16.pocketscan.util.StoredPdfs.hasScan(theirs)
+                if (transfer) {
+                    repo.update(mine.copy(imagePath = theirs.imagePath))
+                } else {
+                    theirs.imagePath?.let { ImageStore.delete(it) }
+                }
+                repo.remove(theirs)
+            }
+            onDone()
+        }
+    }
+
     /** Deletes the receipt and its stored scan image, then invokes [onDone]. */
     fun delete(onDone: () -> Unit) {
         viewModelScope.launch {

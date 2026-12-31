@@ -152,6 +152,13 @@ object StoredPdfs {
         false
     }
 
+    /** true, wenn zum Beleg wirklich eine Scan-/PDF-Bilddatei auf dem Gerät liegt (nicht nur ein Pfad in der Datenbank). */
+    fun hasScan(r: ReceiptEntity): Boolean {
+        val path = r.imagePath ?: return false
+        val f = java.io.File(path)
+        return f.isFile && f.length() > 0L
+    }
+
     /** Erzeugt ein PDF aus dem gespeicherten Scan-Bild; null ohne Bild. */
     fun renderFromScan(imagePath: String?): ByteArray? {
         val path = imagePath ?: return null

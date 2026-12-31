@@ -34,7 +34,7 @@ object PdfLibrary {
         createMissing: Boolean = true,
     ): Result = withContext(Dispatchers.IO) {
         val app = context.applicationContext
-        val existing = repo.receipts.first()
+        val existing = repo.receipts.first().map { if (StoredPdfs.hasScan(it)) it else it.copy(imagePath = null) }
         val match = PdfIndex.match(
             existing,
             found.map { Triple(it.name, it.relativePath, it.id) },

@@ -79,6 +79,12 @@ fun ReviewScreen(
         if (minor == null) emptyList()
         else dev.xj16.pocketscan.data.DuplicateCheck.find(existing, form.merchant, day, minor, form.currency)
     }
+    val tipTwins = remember(existing, form.merchant, form.dateText, form.totalText, form.currency) {
+        val minor = dev.xj16.pocketscan.util.LedgerTable.parseMinor(form.totalText)
+        val day = dev.xj16.pocketscan.util.LedgerTable.parseDate(form.dateText)?.toEpochDay()
+        if (minor == null) emptyList()
+        else dev.xj16.pocketscan.data.DuplicateCheck.tipVariants(existing, form.merchant, day, minor, form.currency)
+    }
     var showBewirtungsDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -118,6 +124,30 @@ fun ReviewScreen(
                                     " · " + dev.xj16.pocketscan.ocr.ReceiptParser.formatMoney(d.totalMinor, d.currency),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (duplicates.isEmpty() && tipTwins.isNotEmpty()) {
+                androidx.compose.material3.Card(
+                    Modifier.fillMaxWidth(),
+                    colors = androidx.compose.material3.CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    ),
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            tr("Gleicher Händler am selben Tag, anderer Betrag – Trinkgeld?", "Same merchant, same day, different amount – tip?"),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                        tipTwins.take(3).forEach { d ->
+                            Text(
+                                "${d.merchant} · " + dev.xj16.pocketscan.ocr.ReceiptParser.formatMoney(d.totalMinor, d.currency),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
                         }
                     }

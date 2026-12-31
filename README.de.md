@@ -13,7 +13,7 @@ Keine Cloud, kein Konto, keine `INTERNET`-Berechtigung.
 ![Offline](https://img.shields.io/badge/netzwerk-keins-C0553B)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-8A5CD0)
 
-**[Download](#download) · [Funktionen](#funktionen) · [So funktioniert es](#so-funktioniert-es) · [Daten & Sicherung](#deine-daten-und-sicherungen) · [Bauen](#selbst-bauen) · [FAQ](#faq) · [Update-Log](CHANGELOG.md)**
+**[Download](#download) · [Funktionen](#funktionen) · [So funktioniert es](#so-funktioniert-es) · [Daten & Sicherung](#deine-daten-und-sicherungen) · [Bauen](#selbst-bauen) · [FAQ](#faq) · [Update-Log](#update-log)**
 
 [🇬🇧 English](README.md) · 🇩🇪 Deutsch
 
@@ -142,6 +142,17 @@ Android (Scoped Storage) lässt eine App nur ihre selbst erzeugten Dateien sehen
 
 **Ist das Steuerberatung?**
 Nein. PocketScan hilft beim Sammeln und Benennen von Belegen. Anforderungen bitte mit der Steuerberatung abstimmen.
+
+## Update-Log
+
+Die jüngsten Änderungen – den vollständigen Verlauf gibt es im [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Datum | Highlights |
+|---|---|---|
+| **v06** | 31.12.2026 | Mögliche Duplikate (gleicher Händler, gleicher Tag, Betrag mit/ohne Trinkgeld) werden markiert und lassen sich zusammenführen; PDF-Symbol nur noch farbig, wenn wirklich ein Scan vorhanden ist |
+| **v05** | 31.12.2026 | Ein Dashboard mit drei Ansichten, PDF-Symbol in der Belegliste, Einstellungen in Abschnitten, README auf Englisch und Deutsch |
+| **v04** | 31.12.2026 | Automatische Zuordnung PDF ↔ Eintrag über gemerkten Belege-Ordner, Link „Auf Update prüfen“ |
+| **v03** | 31.12.2026 | Komplettsicherung als ZIP, Duplikatprüfung beim Import, OCR in 16 Sprachen, Seitenmenü |
 
 ## Dokumentation
 

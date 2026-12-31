@@ -11,8 +11,8 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-// APK-Name: pocketscan-v05-release.apk
-base { archivesName.set("pocketscan-v05") }
+// APK-Name: pocketscan-v06-release.apk
+base { archivesName.set("pocketscan-v06") }
 
 android {
     namespace = "dev.xj16.pocketscan"
@@ -22,8 +22,8 @@ android {
         applicationId = "dev.xj16.pocketscan"
         minSdk = 24
         targetSdk = 34
-        versionCode = 6
-        versionName = "v05"
+        versionCode = 7
+        versionName = "v06"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }

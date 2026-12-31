@@ -44,6 +44,21 @@ class DuplicateAndBackupTest {
     }
 
     @Test
+    fun `tip variants are found for same merchant and day with close amounts`() {
+        val list = listOf(
+            r(1, "2026-12-10", 6050, "Ristorante e Pizzeria"),
+            r(2, "2026-12-10", 6500, "Ristorante e Pizzeria"),
+            r(3, "2026-12-10", 12000, "Ristorante e Pizzeria"),
+            r(4, "2026-12-11", 6500, "Ristorante e Pizzeria"),
+            r(5, "2026-12-10", 6400, "Aldi"),
+        )
+        val day = LocalDate.parse("2026-12-10").toEpochDay()
+        assertEquals(listOf(1L), DuplicateCheck.tipVariants(list, "Ristorante e Pizzeria", day, 6500, "EUR", ignoreId = 2).map { it.id })
+        assertEquals(setOf(1L, 2L), DuplicateCheck.variantIds(list))
+        assertTrue(DuplicateCheck.tipVariants(list, "Ristorante e Pizzeria", null, 6500, "EUR").isEmpty())
+    }
+
+    @Test
     fun `backup zip is read with table and pdfs`() {
         val bos = ByteArrayOutputStream()
         ZipOutputStream(bos).use { z ->

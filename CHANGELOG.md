@@ -3,6 +3,23 @@
 Alle wichtigen Änderungen an PocketScan. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 Der Verlauf des ursprünglichen Open-Source-Projekts steht in [docs/UPSTREAM_CHANGELOG.md](docs/UPSTREAM_CHANGELOG.md).
 
+## v06 – 2026-12-31 (Build 7)
+
+### Neu
+- **Mögliche Duplikate erkennen (Trinkgeld-Fall):** Gleicher Händler, gleicher Tag, gleiche Währung und ein Betrag, der höchstens 30 % abweicht
+  (z. B. 60,50 € und 65,00 €). In der Belegliste erscheint ein Kopier-Symbol; im Beleg gibt es eine Karte „Mögliches Duplikat (Trinkgeld?)“
+  mit der Aktion „Diesen behalten, den anderen löschen“. Hat nur der gelöschte Eintrag ein PDF, wandert es zum behaltenen.
+- **Warnung beim Erfassen:** Der Prüfbildschirm weist auf einen gleichen Händler mit anderem Betrag am selben Tag hin.
+- **PDF-Status im Beleg:** Zeile „PDF zugeordnet“ bzw. „Kein PDF zugeordnet“ mit demselben Symbol wie in der Liste.
+- **Update-Checkliste** in `docs/RELEASE.md`; Update-Log als Tabelle in beiden READMEs.
+
+### Behoben
+- PDF-Symbol in der Liste war farbig, obwohl die Scan-Datei fehlte. Jetzt zählt nur, was wirklich auf dem Gerät liegt.
+  Die automatische Zuordnung behandelt solche Einträge als „ohne PDF“ und verknüpft sie neu, wenn ein passendes PDF im Belege-Ordner liegt.
+
+### Geändert
+- Version `v06`, versionCode 7.
+
 ## v05 – 2026-12-31 (Build 6)
 
 ### Neu

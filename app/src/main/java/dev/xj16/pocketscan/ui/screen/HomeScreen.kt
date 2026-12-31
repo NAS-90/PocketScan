@@ -30,6 +30,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.FileDownload
@@ -150,6 +151,7 @@ fun HomeScreen(
         },
     ) { padding ->
         val empty = state.receipts.isEmpty() && !state.isFiltering
+        val variantIds = remember(state.receipts) { dev.xj16.pocketscan.data.DuplicateCheck.variantIds(state.receipts) }
         if (empty && !state.loading) {
             EmptyState(Modifier.padding(padding))
         } else {
@@ -178,6 +180,7 @@ fun HomeScreen(
                     items(state.receipts, key = { it.id }) { receipt ->
                         ReceiptRow(
                             receipt = receipt,
+                            maybeDuplicate = receipt.id in variantIds,
                             onClick = { onReceiptClick(receipt.id) },
                             modifier = Modifier.padding(horizontal = 16.dp),
                         )
@@ -417,7 +420,7 @@ private fun SortDropdown(sort: HomeSort, onSort: (HomeSort) -> Unit, modifier: M
 }
 
 @Composable
-private fun ReceiptRow(receipt: ReceiptEntity, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ReceiptRow(receipt: ReceiptEntity, onClick: () -> Unit, modifier: Modifier = Modifier, maybeDuplicate: Boolean = false) {
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -443,7 +446,16 @@ private fun ReceiptRow(receipt: ReceiptEntity, onClick: () -> Unit, modifier: Mo
                 )
             }
             Spacer(Modifier.width(8.dp))
-            val hasPdf = receipt.imagePath != null
+            val hasPdf = remember(receipt.imagePath) { dev.xj16.pocketscan.util.StoredPdfs.hasScan(receipt) }
+            if (maybeDuplicate) {
+                Icon(
+                    Icons.Filled.ContentCopy,
+                    contentDescription = tr("Mögliches Duplikat", "Possible duplicate"),
+                    modifier = Modifier.size(18.dp),
+                    tint = MaterialTheme.colorScheme.tertiary,
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Icon(
                 Icons.Filled.PictureAsPdf,
                 contentDescription = if (hasPdf) tr("PDF zugeordnet", "PDF linked") else tr("Kein PDF zugeordnet", "No PDF linked"),

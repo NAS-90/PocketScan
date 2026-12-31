@@ -11,9 +11,9 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 2,
-      "versionName": "v01",
-      "outputFile": "pocketscan-v01-release.apk"
+      "versionCode": 7,
+      "versionName": "v06",
+      "outputFile": "pocketscan-v06-release.apk"
     }
   ],
   "elementType": "File",
@@ -22,14 +22,14 @@
       "minApi": 28,
       "maxApi": 30,
       "baselineProfiles": [
-        "baselineProfiles/1/pocketscan-v01-release.dm"
+        "baselineProfiles/1/pocketscan-v06-release.dm"
       ]
     },
     {
       "minApi": 31,
       "maxApi": 2147483647,
       "baselineProfiles": [
-        "baselineProfiles/0/pocketscan-v01-release.dm"
+        "baselineProfiles/0/pocketscan-v06-release.dm"
       ]
     }
   ],

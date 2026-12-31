@@ -37,6 +37,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -70,6 +73,8 @@ fun ReceiptDetailScreen(
     val receipt by viewModel.receipt.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var confirmDelete by remember { mutableStateOf(false) }
+    var mergeTarget by remember { mutableStateOf<ReceiptEntity?>(null) }
+    val allReceipts by viewModel.all.collectAsStateWithLifecycle()
     val lang = LocalAppLanguage.current
     val shareTitle = tr("Beleg teilen", "Share receipt")
 
@@ -122,6 +127,56 @@ fun ReceiptDetailScreen(
         ) {
             ScanImage(current.imagePath)
 
+            val hasPdf = remember(current.imagePath) { dev.xj16.pocketscan.util.StoredPdfs.hasScan(current) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Filled.PictureAsPdf,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    tint = if (hasPdf) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    if (hasPdf) tr("PDF zugeordnet", "PDF linked") else tr("Kein PDF zugeordnet", "No PDF linked"),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (hasPdf) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                )
+            }
+
+            val twins = remember(allReceipts, current) {
+                dev.xj16.pocketscan.data.DuplicateCheck.tipVariants(
+                    allReceipts, current.merchant,
+                    dev.xj16.pocketscan.data.DashboardLogic.effectiveDay(current),
+                    current.totalMinor, current.currency, current.id,
+                )
+            }
+            if (twins.isNotEmpty()) {
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            tr("Mögliches Duplikat (Trinkgeld?)", "Possible duplicate (tip?)"),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                        twins.forEach { t ->
+                            val tHas = dev.xj16.pocketscan.util.StoredPdfs.hasScan(t)
+                            Text(
+                                "${t.merchant} · ${ReceiptParser.formatMoney(t.totalMinor, t.currency)} · " +
+                                    if (tHas) tr("mit PDF", "with PDF") else tr("ohne PDF", "no PDF"),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            )
+                            OutlinedButton(onClick = { mergeTarget = t }, modifier = Modifier.fillMaxWidth()) {
+                                Text(tr("Diesen behalten, den anderen löschen", "Keep this one, delete the other"))
+                            }
+                        }
+                    }
+                }
+            }
+
             Card(
                 Modifier.fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
@@ -172,6 +227,31 @@ fun ReceiptDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(tr("Beleg löschen", "Delete receipt")) }
         }
+    }
+
+    mergeTarget?.let { target ->
+        AlertDialog(
+            onDismissRequest = { mergeTarget = null },
+            title = { Text(tr("Anderen Eintrag löschen?", "Delete the other entry?")) },
+            text = {
+                Text(
+                    tr(
+                        "Der Eintrag über ${ReceiptParser.formatMoney(target.totalMinor, target.currency)} wird gelöscht. Hat dieser Beleg kein PDF, der andere aber eins, wird das PDF übernommen.",
+                        "The entry of ${ReceiptParser.formatMoney(target.totalMinor, target.currency)} will be deleted. If this receipt has no PDF but the other has, the PDF is kept.",
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    mergeTarget = null
+                    dev.xj16.pocketscan.util.StoredPdfs.ignoreFor(context, target)
+                    viewModel.mergeAway(target) {}
+                }) { Text(tr("Löschen", "Delete")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { mergeTarget = null }) { Text(tr("Abbrechen", "Cancel")) }
+            },
+        )
     }
 
     if (confirmDelete) {
